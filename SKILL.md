@@ -32,6 +32,7 @@ This is what powerful 3D systems actually do, and it is both faster and better t
    - Image-to-3D beats text when you have a reference image; fire one prompt at several engines and **pick best-of-N**.
 2. **Close the loop on the generation itself:** render/Read the result; if it's wrong, re-prompt or feed a cleaner reference image, don't accept the first output.
 3. **Refine** in Blender: import GLB, fix scale, retopologise if it must deform (or just decimate for a static prop), UV unwrap, **bake** the generated detail (normal/AO/colour) onto clean topology, re-shade, then optimise + export through the normal pipeline.
+   - **Characters that must act** (split parts, real eyes and fingers, control rig, moving old clips across): see `references/character-rebuild-and-rig.md`.
 4. **Real-world objects:** photogrammetry (COLMAP/RealityCapture → editable mesh) or Gaussian splatting (photoreal capture; convert to mesh if you need geometry).
 
 Do NOT generate for precise/manufacturable parts — those go to Fusion 360 (parametric CAD). And always check whether a real model already exists to download first.
