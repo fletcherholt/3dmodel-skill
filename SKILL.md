@@ -131,6 +131,10 @@ Always verify a candidate link is live (they rot fast); prefer a search-results 
 
 Render or screenshot the FINAL state and Read it. For interactive viewers, drive the live page (a headless browser via Playwright works well), exercise each state (closed, opening, open, while-dragging) and screenshot each, because bugs hide in transitions.
 
+## Rendering animation
+
+For films, turntables or any long headless render, read `references/animation-rendering.md`: finding the real render cost, faults that only show in a sequence, automatic frame checks and measuring motion.
+
 ## Keep this skill growing
 
 After any 3D task, fold genuinely new techniques or pitfalls back into this skill and its reference files (see the linked memory). Prefer durable, reusable knowledge over project specifics; never put a specific client's or project's details here.
