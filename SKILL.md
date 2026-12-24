@@ -126,6 +126,12 @@ Always verify a candidate link is live (they rot fast); prefer a search-results 
 - **Procedural shaders do not export** to glTF. Only Principled-BSDF channels + image textures survive. Bake first.
 - **Exporter quirks** (Blender): apply object scale to 1,1,1 before export; `export_apply=True` can bake a node's translation into the mesh so `getWorldPosition` returns the origin (anchor labels to known coords instead); auto/`smart_project` UV on a single quad mangles a texture, so set UVs explicitly; the Action API changed in Blender 4.x/5.x (use the keyframe-interpolation preference instead of poking `action.fcurves`).
 - **Finding real part models**: Sketchfab/GrabCAD models are mostly login-gated; STLs (Printables/Thingiverse/MakerWorld) have no materials; poly.pizza is free but low-poly. Often the most reliable route is to recreate the part from reference images with textured PCBs/bodies rather than chase a download.
+- **Pick the tool for the GOAL, and say so up front.** "Looks like the real product" / photoreal images / interactive x-ray = Blender (stills) or a Three.js viewer. "Dimensioned, printable, tolerance-driven" = Fusion (parametric CAD). Fusion is NOT a renderer — do not try to make its viewport look photoreal; you will churn. If the user keeps asking one tool to do the other's job, name the mismatch and ask which they actually want before building again.
+- **Fusion imported MESH bodies ignore `body.appearance`** — they render a flat default colour (a yellow housing / lavender screen) regardless of what you assign; only BRep solids take colour. So importing a GLB gives correct geometry + size but flat/grey colour (convert Mesh→BRep to colour low-poly parts). Fusion can't import GLB at all: convert in Blender (`import_scene.gltf` → `bpy.ops.wm.obj_export(global_scale=S)` pre-scaled to mm) then `base=root.features.baseFeatures.add(); base.startEdit(); root.meshBodies.add(file, adsk.fusion.MeshUnits.MillimeterMeshUnit, base); base.finishEdit()`. A multi-object OBJ merges to ONE body — export one OBJ per material group for separate colourable bodies.
+- **Heavy Fusion ops hang the app** ("application not responding", force-quit): huge patterns (e.g. 2048 LED solids), 90+ patterned cuts on one body, big multi-body deletes. A full-depth slot spanning a plate SEVERS it into many bodies (then a cross-cut hits only one strip). Model an LED matrix as a TEXTURE, not geometry. Everything's scripted, so a hung Fusion loses nothing — regenerate.
+- **Blender GUI `--python` runs in a RESTRICTED startup context** where `bpy.context.active_object` and many `bpy.ops` fail (AttributeError) even though the same script runs fine headless (`--background`). To open a built scene in the GUI: build headless, `bpy.ops.wm.save_as_mainfile()`, then open the saved `.blend` — never build into the live GUI.
+- **"Grey model / no screen / no logo" when a user opens it in Blender = Solid viewport shading** (Rendered/EEVEE can also show grey remotely). Set `space.shading.type='MATERIAL'` (Material Preview) — reliable textured + emissive view that doesn't depend on scene lights — and save it into the `.blend` so it opens that way. A real-life LED panel is 2:1 for 64×32 (don't draw it wide); pixel pitch sets size (P4 64×32 = 256×128mm).
+- **In-Blender "x-ray / see inside"**: organise objects into Shell vs Internals **collections**; the user toggles the Shell collection's eye in the Outliner. (Or give the shell a glass material to see through it.) Don't expect a custom toggle button — Blender has no runtime UI without an add-in.
 
 ## Verify before claiming done
 
@@ -134,6 +140,8 @@ Render or screenshot the FINAL state and Read it. For interactive viewers, drive
 ## Rendering animation
 
 For films, turntables or any long headless render, read `references/animation-rendering.md`: finding the real render cost, faults that only show in a sequence, automatic frame checks and measuring motion.
+
+For character or vehicle animation that should feel like a drawn cartoon, read `references/cartoon-animation.md`: hand-keyed timing, landing gestures on the beat, smears, squash and stretch, drawn effects and how to review it.
 
 ## Keep this skill growing
 
