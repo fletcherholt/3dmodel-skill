@@ -36,3 +36,12 @@ For a stylised character that has to move like a person. Use this instead of `ca
 ## Gestures to camera
 - A finger or fist aimed straight down the lens collapses into a lump. Pick a gesture with a clear outline from that angle, held beside the head against a plain background.
 - Spread the legs when the soles face the lens, or they hide the chest.
+
+## Sitting, kneeling and handling props
+
+- Key every contact (door frame, wheel, table, handle) in world space, then convert to body space. A contact keyed relative to the body drifts with it.
+- Give both hands a job. One works, the other braces on the nearest surface. An idle arm hangs out stiffly and reads as awkward.
+- Check shoulder-to-target distance per frame against arm length. If the target is out of reach, move the target or the body, not the solver.
+- Grip a horizontal handle from above with the palm facing back and the elbow out. Wrong palm direction shows as a snapped wrist.
+- To slow an action that was keyed too fast, remap time with a monotone curve instead of re-keying. Keep music-locked frames at a fixed offset.
+- Helper functions created inside a frame loop must bind that frame's values as default arguments (Python closures bind late).
