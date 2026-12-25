@@ -143,6 +143,8 @@ For films, turntables or any long headless render, read `references/animation-re
 
 For character or vehicle animation that should feel like a drawn cartoon, read `references/cartoon-animation.md`: hand-keyed timing, landing gestures on the beat, smears, squash and stretch, drawn effects and how to review it.
 
+For a character that should walk, run, jump or land like a real person, read `references/realistic-locomotion.md`: knee angles to match, one continuous performance, how to build a jump, and how to find pops with numbers.
+
 ## Keep this skill growing
 
 After any 3D task, fold genuinely new techniques or pitfalls back into this skill and its reference files (see the linked memory). Prefer durable, reusable knowledge over project specifics; never put a specific client's or project's details here.
