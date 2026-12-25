@@ -26,3 +26,13 @@ For a stylised character that has to move like a person. Use this instead of `ca
 ## Finding pops
 - Take each joint angle and each limb end relative to the hips, and compute the third difference per frame. Print the median and the worst six frames. Anything over about ten times the median is usually visible.
 - Then look at side, three-quarter, front and back strips. Numbers find pops and pictures find bad poses.
+
+## Sliding over or vaulting an obstacle
+- Leave it facing the direction of travel, feet first. Turning back towards the obstacle on the way off drags the legs and anything carried through it.
+- Cast rays down onto the surface every frame and print the gap for shoes, clothes and hips separately. Lift the legs until they clear the edge, then let them drop.
+- Land on one foot and take one or two real steps to lose the speed. A dead stop on both feet looks weightless.
+- Lean back at first, then let the chest come forward as the feet leave the edge.
+
+## Gestures to camera
+- A finger or fist aimed straight down the lens collapses into a lump. Pick a gesture with a clear outline from that angle, held beside the head against a plain background.
+- Spread the legs when the soles face the lens, or they hide the chest.
